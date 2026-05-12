@@ -1,0 +1,160 @@
+# German translation for AI Featured Image Generator
+# Copyright (C) 2024 Joha
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AI Featured Image Generator 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jharm-ai-featured-image\n"
+"POT-Creation-Date: 2024-01-01T00:00:00+00:00\n"
+"PO-Revision-Date: 2024-01-01T00:00:00+00:00\n"
+"Last-Translator: Joha <joerg.harm@googlemail.com>\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: manual\n"
+"X-Domain: jharm-ai-featured-image\n"
+
+msgid "AI Featured Image"
+msgstr "KI-Beitragsbild"
+
+msgid "Featured Image AI"
+msgstr "Beitragsbild KI"
+
+msgid "AI Provider"
+msgstr "KI-Anbieter"
+
+msgid "API Key"
+msgstr "API-Schlüssel"
+
+msgid "Default Style"
+msgstr "Standard-Stil"
+
+msgid "Default Size"
+msgstr "Standard-Größe"
+
+msgid "Ideogram"
+msgstr "Ideogram"
+
+msgid "More providers coming in future versions."
+msgstr "Weitere Anbieter folgen in zukünftigen Versionen."
+
+msgid "(saved — enter new key to replace)"
+msgstr "(gespeichert – neuen Schlüssel eingeben zum Ersetzen)"
+
+msgid "Paste your API key here"
+msgstr "API-Schlüssel hier einfügen"
+
+msgid "A key is saved. Leave blank to keep it."
+msgstr "Ein Schlüssel ist gespeichert. Leer lassen zum Beibehalten."
+
+msgid "Test connection"
+msgstr "Verbindung testen"
+
+msgid "Realistic"
+msgstr "Realistisch"
+
+msgid "Illustration"
+msgstr "Illustration"
+
+msgid "Minimal"
+msgstr "Minimal"
+
+msgid "Save Settings"
+msgstr "Einstellungen speichern"
+
+#, php-format
+msgid "If this plugin saves you time: %s"
+msgstr "Wenn dieses Plugin dir Zeit spart: %s"
+
+msgid "Buy me a coffee ☕"
+msgstr "Kauf mir einen Kaffee ☕"
+
+msgid "Insufficient permissions."
+msgstr "Unzureichende Berechtigungen."
+
+msgid "No API key saved yet. Save your key first."
+msgstr "Noch kein API-Schlüssel gespeichert. Bitte zuerst speichern."
+
+msgid "Connection successful!"
+msgstr "Verbindung erfolgreich!"
+
+msgid "Invalid API key."
+msgstr "Ungültiger API-Schlüssel."
+
+#, php-format
+msgid "Unexpected response (HTTP %d)."
+msgstr "Unerwartete Antwort (HTTP %d)."
+
+msgid "Testing…"
+msgstr "Wird getestet…"
+
+msgid "No API key configured."
+msgstr "Kein API-Schlüssel konfiguriert."
+
+msgid "No image URL in provider response."
+msgstr "Keine Bild-URL in der Antwort des Anbieters."
+
+msgid "Invalid API key. Please check your settings."
+msgstr "Ungültiger API-Schlüssel. Bitte Einstellungen prüfen."
+
+msgid "Rate limit reached. Please try again in a moment."
+msgstr "Rate Limit erreicht. Bitte kurz warten und erneut versuchen."
+
+#, php-format
+msgid "Request rejected: %s"
+msgstr "Anfrage abgelehnt: %s"
+
+msgid "Content policy violation or bad request."
+msgstr "Verstoß gegen Inhaltsrichtlinien oder fehlerhafte Anfrage."
+
+msgid "Ideogram server error. Please try again later."
+msgstr "Ideogram-Serverfehler. Bitte später erneut versuchen."
+
+#, php-format
+msgid "Unexpected error (HTTP %d)."
+msgstr "Unerwarteter Fehler (HTTP %d)."
+
+msgid "You must be logged in."
+msgstr "Du musst angemeldet sein."
+
+msgid "You do not have permission to generate images."
+msgstr "Du hast keine Berechtigung, Bilder zu generieren."
+
+msgid "You cannot edit this post."
+msgstr "Du kannst diesen Beitrag nicht bearbeiten."
+
+msgid "Post not found."
+msgstr "Beitrag nicht gefunden."
+
+msgid "Could not build a prompt — please add a title or use a custom prompt."
+msgstr "Prompt konnte nicht erstellt werden – bitte Titel hinzufügen oder eigenen Prompt verwenden."
+
+msgid "No API key configured. Go to Settings → Featured Image AI."
+msgstr "Kein API-Schlüssel konfiguriert. Gehe zu Einstellungen → Beitragsbild KI."
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "▲ Hide custom prompt"
+msgstr "▲ Eigenen Prompt ausblenden"
+
+msgid "▼ Custom prompt (optional)"
+msgstr "▼ Eigener Prompt (optional)"
+
+msgid "Custom prompt"
+msgstr "Eigener Prompt"
+
+msgid "Leave empty to auto-generate from title & content."
+msgstr "Leer lassen für automatische Erstellung aus Titel und Inhalt."
+
+msgid "Generation failed. Please try again."
+msgstr "Generierung fehlgeschlagen. Bitte erneut versuchen."
+
+msgid "Generate Featured Image"
+msgstr "Beitragsbild generieren"
+
+msgid "Regenerate"
+msgstr "Neu generieren"

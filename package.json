@@ -1,0 +1,12 @@
+{
+  "name": "featured-image-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "wp-scripts start src/sidebar.js --output-path=assets/js",
+    "build": "wp-scripts build src/sidebar.js --output-path=assets/js"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0"
+  }
+}
