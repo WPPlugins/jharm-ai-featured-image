@@ -45,13 +45,6 @@ class Rest_Controller {
 						'sanitize_callback' => 'absint',
 						'minimum'           => 1,
 					),
-					'style'         => array(
-						'required'          => false,
-						'type'              => 'string',
-						'default'           => '',
-						'sanitize_callback' => 'sanitize_key',
-						'enum'              => array( '', 'realistic', 'illustration', 'minimal' ),
-					),
 					'custom_prompt' => array(
 						'required'          => false,
 						'type'              => 'string',
@@ -88,7 +81,6 @@ class Rest_Controller {
 	 */
 	public function handle_generate( \WP_REST_Request $request ) {
 		$post_id       = $request->get_param( 'post_id' );
-		$style_param   = $request->get_param( 'style' );
 		$custom_prompt = $request->get_param( 'custom_prompt' );
 
 		// Verify the user can edit this specific post.
@@ -112,9 +104,7 @@ class Rest_Controller {
 			return new \WP_Error( 'fiai_no_prompt', __( 'Could not build a prompt — please add a title or use a custom prompt.', 'jharm-ai-featured-image' ), array( 'status' => 400 ) );
 		}
 
-		// Resolve style.
 		$settings = get_option( Settings::OPTION_SETTINGS, array() );
-		$style    = ( '' !== $style_param ) ? $style_param : ( $settings['default_style'] ?? 'realistic' );
 		$size     = $settings['default_size'] ?? '1024x1024';
 
 		// Get active provider and API key.
@@ -133,8 +123,7 @@ class Rest_Controller {
 		$result = $provider->generate(
 			$prompt,
 			array(
-				'style' => $style,
-				'size'  => $size,
+				'size' => $size,
 			)
 		);
 
@@ -142,8 +131,12 @@ class Rest_Controller {
 			return new \WP_Error( 'fiai_generation_failed', wp_strip_all_tags( $result['error'] ), array( 'status' => 500 ) );
 		}
 
-		// Download and sideload image into Media Library.
-		$attachment_id = $this->sideload_image( $result['image_url'], $post_id, $post->post_title );
+		// Download/decode and sideload image into Media Library.
+		if ( isset( $result['image_data'] ) ) {
+			$attachment_id = $this->sideload_image_base64( $result['image_data'], $result['image_ext'] ?? 'png', $post_id, $post->post_title );
+		} else {
+			$attachment_id = $this->sideload_image( $result['image_url'], $post_id, $post->post_title );
+		}
 		if ( is_wp_error( $attachment_id ) ) {
 			return $attachment_id;
 		}
@@ -262,6 +255,53 @@ class Rest_Controller {
 		$attachment_id = media_handle_sideload( $file_array, $post_id, $title );
 
 		// Clean up temp file if sideload failed.
+		if ( is_wp_error( $attachment_id ) && file_exists( $tmp ) ) {
+			wp_delete_file( $tmp );
+		}
+
+		return $attachment_id;
+	}
+
+	/**
+	 * Decode a base64 image and add it to the Media Library.
+	 *
+	 * @param string $b64     Base64-encoded image data.
+	 * @param string $ext     File extension (e.g. 'png').
+	 * @param int    $post_id Parent post ID.
+	 * @param string $title   Image title.
+	 * @return int|\WP_Error  Attachment ID on success.
+	 */
+	private function sideload_image_base64( string $b64, string $ext, int $post_id, string $title ) {
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
+		$data = base64_decode( $b64, true );
+		if ( false === $data ) {
+			return new \WP_Error( 'fiai_bad_data', __( 'Failed to decode image data from provider.', 'jharm-ai-featured-image' ) );
+		}
+
+		$allowed_exts = array( 'png', 'jpg', 'jpeg', 'webp' );
+		if ( ! in_array( $ext, $allowed_exts, true ) ) {
+			$ext = 'png';
+		}
+
+		$filename = 'ai-featured-image-' . $post_id . '-' . time() . '.' . $ext;
+		$tmp      = wp_tempnam( $filename );
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		if ( false === file_put_contents( $tmp, $data ) ) {
+			return new \WP_Error( 'fiai_write_failed', __( 'Failed to write image to temporary file.', 'jharm-ai-featured-image' ) );
+		}
+
+		$file_array = array(
+			'name'     => $filename,
+			'tmp_name' => $tmp,
+		);
+
+		$attachment_id = media_handle_sideload( $file_array, $post_id, $title );
+
 		if ( is_wp_error( $attachment_id ) && file_exists( $tmp ) ) {
 			wp_delete_file( $tmp );
 		}

@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "wp-scripts start src/sidebar.js --output-path=assets/js",
-    "build": "wp-scripts build src/sidebar.js --output-path=assets/js"
+    "build": "wp-scripts build src/sidebar.js --output-path=assets/js && npm run copy-admin-js",
+    "copy-admin-js": "mkdir -p assets/js/admin && cp src/admin/settings.js assets/js/admin/settings.js"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.0.0"

@@ -10,7 +10,6 @@ import { PluginDocumentSettingPanel } from '@wordpress/edit-post';
 import { useState } from '@wordpress/element';
 import {
 	Button,
-	SelectControl,
 	TextareaControl,
 	Spinner,
 	Notice,
@@ -18,18 +17,7 @@ import {
 import { useSelect, useDispatch } from '@wordpress/data';
 import apiFetch from '@wordpress/api-fetch';
 
-const { fiaiData } = window;
-
-const STYLES = [
-	{ label: __( 'Realistic', 'jharm-ai-featured-image' ), value: 'realistic' },
-	{ label: __( 'Illustration', 'jharm-ai-featured-image' ), value: 'illustration' },
-	{ label: __( 'Minimal', 'jharm-ai-featured-image' ), value: 'minimal' },
-];
-
 function FiaiPanel() {
-	const defaultStyle = fiaiData?.defaultStyle ?? 'realistic';
-
-	const [ style, setStyle ]               = useState( defaultStyle );
 	const [ customPrompt, setCustomPrompt ] = useState( '' );
 	const [ showPrompt, setShowPrompt ]     = useState( false );
 	const [ loading, setLoading ]           = useState( false );
@@ -52,7 +40,6 @@ function FiaiPanel() {
 				method: 'POST',
 				data:   {
 					post_id:       postId,
-					style,
 					custom_prompt: customPrompt,
 				},
 			} );
@@ -73,14 +60,6 @@ function FiaiPanel() {
 			title={ __( 'AI Featured Image', 'jharm-ai-featured-image' ) }
 			className="fiai-panel"
 		>
-			<SelectControl
-				label={ __( 'Style', 'jharm-ai-featured-image' ) }
-				value={ style }
-				options={ STYLES }
-				onChange={ setStyle }
-				disabled={ loading }
-			/>
-
 			<Button
 				variant="link"
 				onClick={ () => setShowPrompt( ( v ) => ! v ) }

@@ -2,9 +2,9 @@
 Contributors: jharm
 Tags: featured image, ai, image generation, ai image, block editor
 Requires at least: 6.4
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,8 +18,7 @@ Tired of searching stock photo sites for every blog post? AI Featured Image Gene
 
 * One-click generation from the Block Editor sidebar
 * Bring Your Own API Key — supports OpenAI (DALL-E 3) and Ideogram
-* Choose from clean style presets (Realistic, Illustration, Minimal)
-* Custom prompt option — see and edit before generating
+* Custom prompt option — override the auto-generated prompt before generating
 * Generated images are stored in your Media Library and automatically set as Featured Image
 * Regenerate variations with a single click
 * Lightweight — no tracking, no telemetry, no admin notice spam
@@ -91,17 +90,21 @@ V1 supports the Block Editor (Gutenberg). Classic Editor support is planned for 
 
 1. Generate panel in the Block Editor sidebar
 2. Settings page for API key and defaults
-3. Style preset selection
+3. Generated image set as Featured Image
 4. Generated image in Media Library
 
 == Changelog ==
+
+= 1.1.0 =
+* Fixed: Image generation failed with OpenAI due to removed `style` parameter in the DALL-E 3 API
+* Removed: Style preset selector (Realistic, Illustration, Minimal) — no longer supported by providers
+* Tested with WordPress 7.0
 
 = 1.0.0 =
 * Initial release
 * OpenAI DALL-E 3 provider support
 * Ideogram provider support
 * Block Editor sidebar integration
-* Three style presets: Realistic, Illustration, Minimal
 * Custom prompt support
 * Regenerate variations
 

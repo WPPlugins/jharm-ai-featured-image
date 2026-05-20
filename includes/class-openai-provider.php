@@ -1,6 +1,6 @@
 <?php
 /**
- * OpenAI DALL-E 3 provider implementation.
+ * OpenAI gpt-image-1 provider implementation.
  *
  * @package FIAI
  * @license GPL-2.0-or-later
@@ -13,9 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Calls the OpenAI Images API (DALL-E 3) to generate images.
+ * Calls the OpenAI Images API (gpt-image-1) to generate images.
  *
  * API reference: https://platform.openai.com/docs/api-reference/images/create
+ * Note: gpt-image-1 returns base64-encoded image data, not a URL.
  */
 class Openai_Provider extends Provider_Abstract {
 
@@ -45,11 +46,11 @@ class Openai_Provider extends Provider_Abstract {
 	}
 
 	/**
-	 * Generate an image via DALL-E 3.
+	 * Generate an image via gpt-image-1.
 	 *
 	 * @param string $prompt  Generation prompt.
-	 * @param array  $options Keys: style (realistic|illustration|minimal), size (1024x1024|1792x1024).
-	 * @return array{success: bool, image_url?: string, error?: string}
+	 * @param array  $options Keys: size (1024x1024|1536x1024).
+	 * @return array{success: bool, image_data?: string, image_ext?: string, error?: string}
 	 */
 	public function generate( string $prompt, array $options ): array {
 		if ( '' === $this->api_key ) {
@@ -59,24 +60,20 @@ class Openai_Provider extends Provider_Abstract {
 			);
 		}
 
-		$style        = isset( $options['style'] ) ? $options['style'] : 'realistic';
-		$size         = isset( $options['size'] ) ? $options['size'] : '1024x1024';
-		$openai_style = $this->map_style( $style );
-		$openai_size  = $this->map_size( $size );
+		$size        = isset( $options['size'] ) ? $options['size'] : '1024x1024';
+		$openai_size = $this->map_size( $size );
 
 		$body = array(
-			'model'   => 'dall-e-3',
-			'prompt'  => $prompt,
-			'n'       => 1,
-			'size'    => $openai_size,
-			'style'   => $openai_style,
-			'quality' => 'standard',
+			'model'  => 'gpt-image-1',
+			'prompt' => $prompt,
+			'n'      => 1,
+			'size'   => $openai_size,
 		);
 
 		$response = wp_remote_post(
 			self::API_ENDPOINT,
 			array(
-				'timeout' => 60,
+				'timeout' => 120,
 				'headers' => array(
 					'Authorization' => 'Bearer ' . $this->api_key,
 					'Content-Type'  => 'application/json',
@@ -103,17 +100,18 @@ class Openai_Provider extends Provider_Abstract {
 			);
 		}
 
-		$image_url = isset( $data['data'][0]['url'] ) ? $data['data'][0]['url'] : '';
-		if ( '' === $image_url ) {
+		$b64 = isset( $data['data'][0]['b64_json'] ) ? $data['data'][0]['b64_json'] : '';
+		if ( '' === $b64 ) {
 			return array(
 				'success' => false,
-				'error'   => __( 'No image URL in provider response.', 'jharm-ai-featured-image' ),
+				'error'   => __( 'No image data in provider response.', 'jharm-ai-featured-image' ),
 			);
 		}
 
 		return array(
-			'success'   => true,
-			'image_url' => $image_url,
+			'success'    => true,
+			'image_data' => $b64,
+			'image_ext'  => 'png',
 		);
 	}
 
@@ -122,28 +120,18 @@ class Openai_Provider extends Provider_Abstract {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Map plugin style to OpenAI style parameter ('vivid' or 'natural').
-	 *
-	 * @param string $style Plugin style identifier.
-	 * @return string
-	 */
-	private function map_style( string $style ): string {
-		// 'illustration' → vivid (more dramatic/artistic), rest → natural.
-		return 'illustration' === $style ? 'vivid' : 'natural';
-	}
-
-	/**
-	 * Map plugin size string to OpenAI size parameter.
+	 * Map plugin size string to gpt-image-1 size parameter.
 	 *
 	 * @param string $size Plugin size string.
 	 * @return string
 	 */
 	private function map_size( string $size ): string {
-		$map = array(
-			'1024x1024' => '1024x1024',
-			'1792x1024' => '1792x1024',
-		);
-		return isset( $map[ $size ] ) ? $map[ $size ] : '1024x1024';
+		// gpt-image-1 supports 1024x1024, 1536x1024, 1024x1536.
+		// Map legacy 1792x1024 to the closest supported landscape size.
+		if ( '1792x1024' === $size ) {
+			return '1536x1024';
+		}
+		return '1024x1024';
 	}
 
 	/**

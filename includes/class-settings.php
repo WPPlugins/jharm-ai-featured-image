@@ -63,9 +63,8 @@ class Settings {
 			array(
 				'sanitize_callback' => array( $this, 'sanitize_settings' ),
 				'default'           => array(
-					'provider'      => 'openai',
-					'default_style' => 'realistic',
-					'default_size'  => '1024x1024',
+					'provider'     => 'openai',
+					'default_size' => '1024x1024',
 				),
 			)
 		);
@@ -115,14 +114,6 @@ class Settings {
 		);
 
 		add_settings_field(
-			'fiai_default_style',
-			esc_html__( 'Default Style', 'jharm-ai-featured-image' ),
-			array( $this, 'render_style_field' ),
-			self::PAGE_SLUG,
-			'fiai_main'
-		);
-
-		add_settings_field(
 			'fiai_default_size',
 			esc_html__( 'Default Size', 'jharm-ai-featured-image' ),
 			array( $this, 'render_size_field' ),
@@ -144,11 +135,6 @@ class Settings {
 		$clean['provider'] = ( isset( $input['provider'] ) && in_array( $input['provider'], $allowed_providers, true ) )
 			? $input['provider']
 			: 'openai';
-
-		$allowed_styles         = array( 'realistic', 'illustration', 'minimal' );
-		$clean['default_style'] = ( isset( $input['default_style'] ) && in_array( $input['default_style'], $allowed_styles, true ) )
-			? $input['default_style']
-			: 'realistic';
 
 		$allowed_sizes         = array( '1024x1024', '1792x1024' );
 		$clean['default_size'] = ( isset( $input['default_size'] ) && in_array( $input['default_size'], $allowed_sizes, true ) )
@@ -250,28 +236,6 @@ class Settings {
 		<?php if ( $has_key ) : ?>
 			<span style="color:green;margin-left:6px;">&#10003; <?php esc_html_e( 'Key saved', 'jharm-ai-featured-image' ); ?></span>
 		<?php endif; ?>
-		<?php
-	}
-
-	/**
-	 * Render the default style select field.
-	 */
-	public function render_style_field() {
-		$settings = get_option( self::OPTION_SETTINGS, array() );
-		$style    = isset( $settings['default_style'] ) ? $settings['default_style'] : 'realistic';
-		$options  = array(
-			'realistic'    => __( 'Realistic', 'jharm-ai-featured-image' ),
-			'illustration' => __( 'Illustration', 'jharm-ai-featured-image' ),
-			'minimal'      => __( 'Minimal', 'jharm-ai-featured-image' ),
-		);
-		?>
-		<select name="<?php echo esc_attr( self::OPTION_SETTINGS ); ?>[default_style]">
-			<?php foreach ( $options as $value => $label ) : ?>
-				<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $style, $value ); ?>>
-					<?php echo esc_html( $label ); ?>
-				</option>
-			<?php endforeach; ?>
-		</select>
 		<?php
 	}
 

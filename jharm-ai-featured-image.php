@@ -3,7 +3,7 @@
  * Plugin Name:       jharm AI Featured Image
  * Plugin URI:        https://wordpress.org/plugins/jharm-ai-featured-image/
  * Description:       Generate featured images for your posts using AI. Bring your own API key. Lightweight and focused.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            jharm
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'FIAI_VERSION', '1.0.0' );
+define( 'FIAI_VERSION', '1.1.0' );
 define( 'FIAI_PLUGIN_FILE', __FILE__ );
 define( 'FIAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FIAI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

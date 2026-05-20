@@ -44,15 +44,10 @@ class Block_Editor_Integration {
 
 		wp_set_script_translations( 'fiai-sidebar', 'jharm-ai-featured-image', FIAI_PLUGIN_DIR . 'languages' );
 
-		$settings      = get_option( Settings::OPTION_SETTINGS, array() );
-		$default_style = isset( $settings['default_style'] ) ? $settings['default_style'] : 'realistic';
-
 		wp_localize_script(
 			'fiai-sidebar',
 			'fiaiData',
-			array(
-				'defaultStyle' => $default_style,
-			)
+			array()
 		);
 	}
 }

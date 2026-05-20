@@ -48,7 +48,7 @@ class Ideogram_Provider extends Provider_Abstract {
 	 * Generate an image via Ideogram v2.
 	 *
 	 * @param string $prompt  Generation prompt.
-	 * @param array  $options Keys: style (realistic|illustration|minimal), size (1024x1024|1792x1024).
+	 * @param array  $options Keys: size (1024x1024|1792x1024).
 	 * @return array{success: bool, image_url?: string, error?: string}
 	 */
 	public function generate( string $prompt, array $options ): array {
@@ -59,10 +59,8 @@ class Ideogram_Provider extends Provider_Abstract {
 			);
 		}
 
-		$style          = isset( $options['style'] ) ? $options['style'] : 'realistic';
-		$size           = isset( $options['size'] ) ? $options['size'] : '1024x1024';
-		$ideogram_style = $this->map_style( $style );
-		$dimensions     = $this->map_size( $size );
+		$size       = isset( $options['size'] ) ? $options['size'] : '1024x1024';
+		$dimensions = $this->map_size( $size );
 
 		$body = array(
 			'image_request' => array(
@@ -70,7 +68,7 @@ class Ideogram_Provider extends Provider_Abstract {
 				'aspect_ratio'        => $dimensions['aspect_ratio'],
 				'model'               => 'V_2',
 				'magic_prompt_option' => 'OFF',
-				'style_type'          => $ideogram_style,
+				'style_type'          => 'REALISTIC',
 			),
 		);
 
@@ -121,21 +119,6 @@ class Ideogram_Provider extends Provider_Abstract {
 	// -------------------------------------------------------------------------
 	// Helpers
 	// -------------------------------------------------------------------------
-
-	/**
-	 * Map plugin style name to Ideogram style_type parameter.
-	 *
-	 * @param string $style Plugin style identifier.
-	 * @return string
-	 */
-	private function map_style( string $style ): string {
-		$map = array(
-			'realistic'    => 'REALISTIC',
-			'illustration' => 'ILLUSTRATION',
-			'minimal'      => 'DESIGN',
-		);
-		return isset( $map[ $style ] ) ? $map[ $style ] : 'REALISTIC';
-	}
 
 	/**
 	 * Map plugin size string to Ideogram aspect_ratio parameter.
