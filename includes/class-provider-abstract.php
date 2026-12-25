@@ -25,7 +25,7 @@ abstract class Provider_Abstract {
 	 * @return array {
 	 *     @type bool   $success    Whether generation succeeded.
 	 *     @type string $image_url  URL of the generated image (Ideogram).
-	 *     @type string $image_data Base64-encoded image data (OpenAI gpt-image-1).
+	 *     @type string $image_data Base64-encoded image data (OpenAI GPT Image).
 	 *     @type string $image_ext  File extension for base64 data (e.g. 'png').
 	 *     @type string $error      Human-readable error message (on failure).
 	 * }

@@ -1,0 +1,45 @@
+{
+    "translation-revision-date": "2024-01-01T00:00:00+00:00",
+    "generator": "WP-CLI\/3.0.1",
+    "source": "assets\/js\/sidebar.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "de_DE",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Generation failed. Please try again.": [
+                "Generierung fehlgeschlagen. Bitte erneut versuchen."
+            ],
+            "AI Featured Image": [
+                "KI-Beitragsbild"
+            ],
+            "\u25b2 Hide custom prompt": [
+                "\u25b2 Eigenen Prompt ausblenden"
+            ],
+            "\u25bc Custom prompt (optional)": [
+                "\u25bc Eigener Prompt (optional)"
+            ],
+            "Custom prompt": [
+                "Eigener Prompt"
+            ],
+            "Leave empty to use the saved title and first paragraph block.": [
+                "Leer lassen, um den gespeicherten Titel und den ersten Absatzblock zu verwenden."
+            ],
+            "When you generate an image, %s receives your custom prompt. If it is empty, the saved title and first paragraph block are sent instead (up to 200 characters total), even for drafts.": [
+                "Beim Generieren erh\u00e4lt %s deinen eigenen Prompt. Ist er leer, werden der gespeicherte Titel und der erste Absatzblock gesendet (zusammen h\u00f6chstens 200 Zeichen). Das gilt auch f\u00fcr Entw\u00fcrfe."
+            ],
+            "the selected provider (OpenAI or Ideogram)": [
+                "der gew\u00e4hlte Anbieter (OpenAI oder Ideogram)"
+            ],
+            "Regenerate": [
+                "Neu generieren"
+            ],
+            "Generate Featured Image": [
+                "Beitragsbild generieren"
+            ]
+        }
+    }
+}

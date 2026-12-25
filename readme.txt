@@ -4,7 +4,7 @@ Tags: featured image, ai, image generation, ai image, block editor
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,26 +17,26 @@ Tired of searching stock photo sites for every blog post? AI Featured Image Gene
 **Key features:**
 
 * One-click generation from the Block Editor sidebar
-* Bring Your Own API Key — supports OpenAI (DALL-E 3) and Ideogram
-* Custom prompt option — override the auto-generated prompt before generating
+* Bring Your Own API Key — supports OpenAI (GPT-Image-2.6 Sunburst) and Ideogram
+* Use a custom prompt or generate one from the saved title and first paragraph block
 * Generated images are stored in your Media Library and automatically set as Featured Image
 * Regenerate variations with a single click
 * Lightweight — no tracking, no telemetry, no admin notice spam
 
 **Why "Bring Your Own Key"?**
 
-Image generation costs money. Instead of charging you a markup, you connect your own API key and pay providers directly at cost. Typically a few cents per image.
+Connect your own API key. Image generation is billed by the selected provider at its current rates.
 
 **Supported providers:**
 
-* OpenAI DALL-E 3 (openai.com) — recommended, sign up at platform.openai.com
+* OpenAI GPT Image (`gpt-image-2.6-sunburst`) — sign up at platform.openai.com
 * Ideogram (ideogram.ai) — alternative provider
 
 **What this plugin is NOT:**
 
 * Not a 50-feature AI suite
 * Not a stock photo replacement (you control the prompts)
-* Not phoning home — your data stays between you and your chosen AI provider
+* No telemetry or tracking. The plugin contacts your chosen provider when you request an image or test the connection.
 
 == Installation ==
 
@@ -47,15 +47,7 @@ Image generation costs money. Instead of charging you a markup, you connect your
 
 == Source Code ==
 
-The Block Editor sidebar is compiled JavaScript built with [@wordpress/scripts](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-scripts/). The unminified source is included in the plugin package under `src/sidebar.js`.
-
-To rebuild from source:
-
-1. Install [Node.js](https://nodejs.org/) (v18 or higher) and npm.
-2. In the plugin directory, run: `npm install`
-3. Build the production bundle: `npm run build`
-
-The compiled output is written to `assets/js/sidebar.js` and `assets/js/sidebar.asset.php`.
+The readable JavaScript in `assets/js/sidebar.js` and `assets/js/admin/settings.js` runs directly with WordPress. No build step or npm installation is required.
 
 == Frequently Asked Questions ==
 
@@ -63,16 +55,18 @@ The compiled output is written to `assets/js/sidebar.js` and `assets/js/sidebar.
 
 The plugin supports two providers:
 
-* **OpenAI (DALL-E 3):** Sign up at platform.openai.com and create an API key under API keys.
+* **OpenAI (GPT-Image-2.6 Sunburst)** — Sign up at platform.openai.com and create an API key.
 * **Ideogram:** Sign up at ideogram.ai and create an API key in your account settings.
 
 = Is my data sent anywhere? =
 
-Only to the AI provider you chose (OpenAI or Ideogram). The plugin sends your post title and optional prompt to generate the image. No data is sent to plugin developers, no telemetry, no tracking.
+When you click Generate or Regenerate, the plugin sends a prompt to the selected provider (OpenAI or Ideogram). A custom prompt replaces the automatic one, even if you collapse the field. If the field is empty after WordPress cleans the text, the plugin combines the saved post title and the first available top-level Paragraph block, strips HTML from the paragraph and limits the combined text to 200 characters. This also applies to unpublished drafts. Check the text for confidential information before generating an image.
+
+The connection test uses your saved API key without sending post content or generating an image. See External Services below for details.
 
 = How much does it cost? =
 
-The plugin is free. The AI provider charges per generation — typically a few cents per image. You pay them directly with your own API key.
+The plugin is free. Check the pricing of your selected provider before generating an image. Each generation or regeneration can incur a charge.
 
 = What happens if generation fails? =
 
@@ -84,7 +78,7 @@ Yes. Once generated, the image lives in your Media Library like any other upload
 
 = Does it work with the Classic Editor? =
 
-V1 supports the Block Editor (Gutenberg). Classic Editor support is planned for V1.1.
+This plugin requires the WordPress Block Editor.
 
 == Screenshots ==
 
@@ -94,6 +88,12 @@ V1 supports the Block Editor (Gutenberg). Classic Editor support is planned for 
 4. Generated image in Media Library
 
 == Changelog ==
+
+= 1.1.1 =
+* Switch OpenAI image generation to GPT-Image-2.6 Sunburst and check access to the configured model.
+* Restore the Block Editor panel on WordPress 6.4 and 6.5. Use native WordPress scripts without a build step.
+* Bundle German editor translations and clarify data sharing, including drafts and custom prompts.
+* Keep provider error details out of the editor.
 
 = 1.1.0 =
 * Fixed: Image generation failed with OpenAI due to removed `style` parameter in the DALL-E 3 API
@@ -110,16 +110,21 @@ V1 supports the Block Editor (Gutenberg). Classic Editor support is planned for 
 
 == Upgrade Notice ==
 
+= 1.1.1 =
+Updates the retired OpenAI model, restores the panel on WordPress 6.4 and 6.5 and explains which content is sent to the provider.
+
 = 1.0.0 =
 Initial release.
 
 == External Services ==
 
-This plugin connects to external AI services to generate images. These connections are made exclusively when a user manually triggers image generation or tests their API key — never automatically.
+The plugin contacts the selected service only when you request an image or run Test Connection. Opening, saving or publishing a post does not trigger a request. Each request to the API uses your saved key for authentication.
 
-= OpenAI (DALL-E 3) =
+For image generation, the prompt is either your custom text or the saved title and first available top-level Paragraph block as plain text (up to 200 characters combined). The limit applies only to the automatic prompt. Draft content can be included.
 
-When OpenAI is selected, the plugin sends your post title and optional custom prompt to the OpenAI API in order to generate an image.
+= OpenAI (GPT-Image-2.6 Sunburst) =
+
+For image generation, the plugin sends the prompt, model (`gpt-image-2.6-sunburst`) and image size to OpenAI. OpenAI returns image data. Test Connection checks access to the configured model without sending a prompt or post content.
 
 * Service URL: https://api.openai.com/
 * Terms of Use: https://openai.com/policies/terms-of-use
@@ -127,10 +132,10 @@ When OpenAI is selected, the plugin sends your post title and optional custom pr
 
 = Ideogram =
 
-When Ideogram is selected, the plugin sends your post title and optional custom prompt to the Ideogram API in order to generate an image.
+For image generation, the plugin sends the prompt and image settings (model, aspect ratio, style and Magic Prompt option) to Ideogram. The plugin downloads the generated image from the URL returned by Ideogram. Test Connection sends an authenticated account request without a prompt or post content.
 
 * Service URL: https://api.ideogram.ai/
 * Terms of Use: https://ideogram.ai/about/terms-of-service
 * Privacy Policy: https://ideogram.ai/about/privacy-policy
 
-No data is sent to the plugin author or any third parties. Generated images are stored in your own WordPress Media Library.
+WordPress stores the generated image in your Media Library and saves the prompt, provider and generation date as attachment metadata. The plugin sends no data to the plugin author and collects no telemetry.

@@ -75,19 +75,20 @@ class Ideogram_Provider extends Provider_Abstract {
 		$response = wp_remote_post(
 			self::API_ENDPOINT,
 			array(
-				'timeout' => 30,
-				'headers' => array(
+				'redirection' => 0,
+				'timeout'     => 30,
+				'headers'     => array(
 					'Api-Key'      => $this->api_key,
 					'Content-Type' => 'application/json',
 				),
-				'body'    => wp_json_encode( $body ),
+				'body'        => wp_json_encode( $body ),
 			)
 		);
 
 		if ( is_wp_error( $response ) ) {
 			return array(
 				'success' => false,
-				'error'   => $response->get_error_message(),
+				'error'   => __( 'The image service could not be reached. Please try again later.', 'jharm-ai-featured-image' ),
 			);
 		}
 
@@ -98,7 +99,7 @@ class Ideogram_Provider extends Provider_Abstract {
 		if ( 200 !== $code ) {
 			return array(
 				'success' => false,
-				'error'   => $this->parse_error( $code, $data ),
+				'error'   => $this->parse_error( $code ),
 			);
 		}
 
@@ -134,24 +135,18 @@ class Ideogram_Provider extends Provider_Abstract {
 	}
 
 	/**
-	 * Build a user-friendly error message from HTTP code and response body.
+	 * Build a user-friendly error message from the HTTP status.
 	 *
-	 * @param int        $code HTTP status code.
-	 * @param array|null $data Decoded JSON body.
+	 * @param int $code HTTP status code.
 	 * @return string
 	 */
-	private function parse_error( int $code, $data ): string {
+	private function parse_error( int $code ): string {
 		switch ( $code ) {
 			case 401:
 				return __( 'Invalid API key. Please check your settings.', 'jharm-ai-featured-image' );
 			case 429:
 				return __( 'Rate limit reached. Please try again in a moment.', 'jharm-ai-featured-image' );
 			case 400:
-				$msg = isset( $data['message'] ) ? $data['message'] : '';
-				if ( $msg ) {
-					/* translators: %s: error message from provider */
-					return sprintf( __( 'Request rejected: %s', 'jharm-ai-featured-image' ), $msg );
-				}
 				return __( 'Content policy violation or bad request.', 'jharm-ai-featured-image' );
 			case 500:
 			case 503:

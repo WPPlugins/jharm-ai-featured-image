@@ -1,6 +1,6 @@
 <?php
 /**
- * OpenAI gpt-image-1 provider implementation.
+ * OpenAI GPT Image provider implementation.
  *
  * @package FIAI
  * @license GPL-2.0-or-later
@@ -13,12 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Calls the OpenAI Images API (gpt-image-1) to generate images.
+ * Calls the OpenAI Images API (GPT Image) to generate images.
  *
  * API reference: https://platform.openai.com/docs/api-reference/images/create
- * Note: gpt-image-1 returns base64-encoded image data, not a URL.
+ * OpenAI returns the image as base64-encoded PNG data.
  */
 class Openai_Provider extends Provider_Abstract {
+
+	public const MODEL = 'gpt-image-2.6-sunburst';
 
 	const API_ENDPOINT = 'https://api.openai.com/v1/images/generations';
 
@@ -46,7 +48,7 @@ class Openai_Provider extends Provider_Abstract {
 	}
 
 	/**
-	 * Generate an image via gpt-image-1.
+	 * Generate an image via GPT Image.
 	 *
 	 * @param string $prompt  Generation prompt.
 	 * @param array  $options Keys: size (1024x1024|1536x1024).
@@ -64,7 +66,7 @@ class Openai_Provider extends Provider_Abstract {
 		$openai_size = $this->map_size( $size );
 
 		$body = array(
-			'model'  => 'gpt-image-1',
+			'model'  => self::MODEL,
 			'prompt' => $prompt,
 			'n'      => 1,
 			'size'   => $openai_size,
@@ -73,19 +75,20 @@ class Openai_Provider extends Provider_Abstract {
 		$response = wp_remote_post(
 			self::API_ENDPOINT,
 			array(
-				'timeout' => 120,
-				'headers' => array(
+				'redirection' => 0,
+				'timeout'     => 120,
+				'headers'     => array(
 					'Authorization' => 'Bearer ' . $this->api_key,
 					'Content-Type'  => 'application/json',
 				),
-				'body'    => wp_json_encode( $body ),
+				'body'        => wp_json_encode( $body ),
 			)
 		);
 
 		if ( is_wp_error( $response ) ) {
 			return array(
 				'success' => false,
-				'error'   => $response->get_error_message(),
+				'error'   => __( 'The image service could not be reached. Please try again later.', 'jharm-ai-featured-image' ),
 			);
 		}
 
@@ -96,7 +99,7 @@ class Openai_Provider extends Provider_Abstract {
 		if ( 200 !== $code ) {
 			return array(
 				'success' => false,
-				'error'   => $this->parse_error( $code, $data ),
+				'error'   => $this->parse_error( $code ),
 			);
 		}
 
@@ -120,13 +123,13 @@ class Openai_Provider extends Provider_Abstract {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Map plugin size string to gpt-image-1 size parameter.
+	 * Map plugin size string to GPT Image size parameter.
 	 *
 	 * @param string $size Plugin size string.
 	 * @return string
 	 */
 	private function map_size( string $size ): string {
-		// gpt-image-1 supports 1024x1024, 1536x1024, 1024x1536.
+		// Keep the stored landscape preference compatible with the Image API.
 		// Map legacy 1792x1024 to the closest supported landscape size.
 		if ( '1792x1024' === $size ) {
 			return '1536x1024';
@@ -135,33 +138,26 @@ class Openai_Provider extends Provider_Abstract {
 	}
 
 	/**
-	 * Build a user-friendly error message from HTTP code and response body.
+	 * Build a user-friendly error message from the HTTP status.
 	 *
-	 * @param int        $code HTTP status code.
-	 * @param array|null $data Decoded JSON body.
+	 * @param int $code HTTP status code.
 	 * @return string
 	 */
-	private function parse_error( int $code, $data ): string {
-		$api_message = isset( $data['error']['message'] ) ? $data['error']['message'] : '';
-
+	private function parse_error( int $code ): string {
 		switch ( $code ) {
 			case 401:
 				return __( 'Invalid OpenAI API key. Please check your settings.', 'jharm-ai-featured-image' );
+			case 403:
+			case 404:
+				return __( 'This API key cannot access the selected OpenAI model. Check model availability and permissions.', 'jharm-ai-featured-image' );
 			case 429:
 				return __( 'OpenAI rate limit or quota reached. Please try again later.', 'jharm-ai-featured-image' );
 			case 400:
-				if ( $api_message ) {
-					/* translators: %s: error message from provider */
-					return sprintf( __( 'Request rejected: %s', 'jharm-ai-featured-image' ), $api_message );
-				}
 				return __( 'Content policy violation or bad request.', 'jharm-ai-featured-image' );
 			case 500:
 			case 503:
 				return __( 'OpenAI server error. Please try again later.', 'jharm-ai-featured-image' );
 			default:
-				if ( $api_message ) {
-					return $api_message;
-				}
 				/* translators: %d: HTTP status code */
 				return sprintf( __( 'Unexpected error (HTTP %d).', 'jharm-ai-featured-image' ), $code );
 		}

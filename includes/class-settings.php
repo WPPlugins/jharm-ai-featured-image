@@ -187,7 +187,7 @@ class Settings {
 		$settings = get_option( self::OPTION_SETTINGS, array() );
 		$provider = isset( $settings['provider'] ) ? $settings['provider'] : 'openai';
 		$options  = array(
-			'openai'   => __( 'OpenAI (DALL-E 3)', 'jharm-ai-featured-image' ),
+			'openai'   => __( 'OpenAI (GPT-Image-2.6 Sunburst)', 'jharm-ai-featured-image' ),
 			'ideogram' => __( 'Ideogram', 'jharm-ai-featured-image' ),
 		);
 		?>
@@ -198,6 +198,7 @@ class Settings {
 				</option>
 			<?php endforeach; ?>
 		</select>
+		<p class="description"><?php esc_html_e( 'When you generate an image, the selected provider receives your custom prompt or, if it is empty, the saved title and first paragraph block (up to 200 characters in total). This also applies to drafts. WordPress saves the prompt with the image in the Media Library.', 'jharm-ai-featured-image' ); ?></p>
 		<?php
 	}
 
@@ -247,7 +248,7 @@ class Settings {
 		$size     = isset( $settings['default_size'] ) ? $settings['default_size'] : '1024x1024';
 		$options  = array(
 			'1024x1024' => '1024 × 1024',
-			'1792x1024' => '1792 × 1024',
+			'1792x1024' => __( 'Landscape (OpenAI 1536 × 1024, Ideogram 16:9)', 'jharm-ai-featured-image' ),
 		);
 		?>
 		<select name="<?php echo esc_attr( self::OPTION_SETTINGS ); ?>[default_size]">
@@ -279,7 +280,7 @@ class Settings {
 			</form>
 			<hr />
 			<h2><?php esc_html_e( 'Test Connection', 'jharm-ai-featured-image' ); ?></h2>
-			<p><?php esc_html_e( 'Verify that the saved API key for the active provider is working.', 'jharm-ai-featured-image' ); ?></p>
+			<p><?php esc_html_e( 'This test uses the saved API key to contact the active provider. It sends no post content and generates no image.', 'jharm-ai-featured-image' ); ?></p>
 			<button type="button" id="fiai-test-connection" class="button button-secondary">
 				<?php esc_html_e( 'Test Connection', 'jharm-ai-featured-image' ); ?>
 			</button>
@@ -322,30 +323,35 @@ class Settings {
 	 */
 	private function test_openai( string $api_key ) {
 		$response = wp_remote_get(
-			'https://api.openai.com/v1/models',
+			'https://api.openai.com/v1/models/' . Openai_Provider::MODEL,
 			array(
-				'timeout' => 15,
-				'headers' => array(
+				'redirection' => 0,
+				'timeout'     => 15,
+				'headers'     => array(
 					'Authorization' => 'Bearer ' . $api_key,
 				),
 			)
 		);
 
 		if ( is_wp_error( $response ) ) {
-			wp_send_json_error( array( 'message' => $response->get_error_message() ) );
+			wp_send_json_error( array( 'message' => __( 'The image service could not be reached. Please try again later.', 'jharm-ai-featured-image' ) ) );
 			return;
 		}
 
 		$code = wp_remote_retrieve_response_code( $response );
 		if ( 200 === $code ) {
-			wp_send_json_success( array( 'message' => __( 'OpenAI connection successful!', 'jharm-ai-featured-image' ) ) );
+			$body = json_decode( wp_remote_retrieve_body( $response ), true );
+			if ( Openai_Provider::MODEL !== ( $body['id'] ?? null ) ) {
+				wp_send_json_error( array( 'message' => __( 'OpenAI did not confirm the configured model.', 'jharm-ai-featured-image' ) ) );
+			}
+			wp_send_json_success( array( 'message' => __( 'OpenAI confirmed access to the configured model. No image was generated.', 'jharm-ai-featured-image' ) ) );
 		} elseif ( 401 === $code ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid OpenAI API key.', 'jharm-ai-featured-image' ) ) );
+		} elseif ( 403 === $code || 404 === $code ) {
+			wp_send_json_error( array( 'message' => __( 'This API key cannot access the selected OpenAI model. Check model availability and permissions.', 'jharm-ai-featured-image' ) ) );
 		} else {
-			$body = json_decode( wp_remote_retrieve_body( $response ), true );
 			/* translators: %d: HTTP status code */
-			$msg = isset( $body['error']['message'] ) ? sanitize_text_field( $body['error']['message'] ) : sprintf( __( 'Unexpected response (HTTP %d).', 'jharm-ai-featured-image' ), $code );
-			wp_send_json_error( array( 'message' => $msg ) );
+			wp_send_json_error( array( 'message' => sprintf( __( 'Unexpected response (HTTP %d).', 'jharm-ai-featured-image' ), $code ) ) );
 		}
 	}
 
@@ -358,15 +364,16 @@ class Settings {
 		$response = wp_remote_get(
 			'https://api.ideogram.ai/manage/api_key/info',
 			array(
-				'timeout' => 15,
-				'headers' => array(
+				'redirection' => 0,
+				'timeout'     => 15,
+				'headers'     => array(
 					'Api-Key' => $api_key,
 				),
 			)
 		);
 
 		if ( is_wp_error( $response ) ) {
-			wp_send_json_error( array( 'message' => $response->get_error_message() ) );
+			wp_send_json_error( array( 'message' => __( 'The image service could not be reached. Please try again later.', 'jharm-ai-featured-image' ) ) );
 			return;
 		}
 

@@ -1,224 +1,286 @@
-# Copyright (C) 2024 Joha
+# Copyright (C) 2026 jharm
 # This file is distributed under the GPL v2 or later.
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Featured Image Generator 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jharm-ai-featured-image\n"
-"POT-Creation-Date: 2024-01-01T00:00:00+00:00\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2024-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"X-Generator: manual\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-25T17:08:25+00:00\n"
+"Project-Id-Version: jharm AI Featured Image 1.1.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jharm-ai-featured-image\n"
 "X-Domain: jharm-ai-featured-image\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-msgid "AI Featured Image Generator"
+#: jharm-ai-featured-image.php:3
+#: includes/class-settings.php:48
+#: includes/class-settings.php:49
+#: includes/class-settings.php:273
+msgid "jharm AI Featured Image"
 msgstr ""
 
 #. Plugin URI of the plugin
-msgid "https://plugin.succeed.de/jharm-ai-featured-image"
+#: jharm-ai-featured-image.php:4
+msgid "https://wordpress.org/plugins/jharm-ai-featured-image/"
 msgstr ""
 
 #. Description of the plugin
+#: jharm-ai-featured-image.php:5
 msgid "Generate featured images for your posts using AI. Bring your own API key. Lightweight and focused."
 msgstr ""
 
 #. Author of the plugin
-msgid "Joha"
+#: jharm-ai-featured-image.php:9
+msgid "jharm"
 msgstr ""
 
-#: includes/class-settings.php
-msgid "AI Featured Image"
+#. Author URI of the plugin
+#: jharm-ai-featured-image.php:10
+msgid "https://profiles.wordpress.org/jharm/"
 msgstr ""
 
-#: includes/class-settings.php
-msgid "Featured Image AI"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "AI Provider"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "API Key"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Default Style"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Default Size"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Ideogram"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "More providers coming in future versions."
-msgstr ""
-
-#: includes/class-settings.php
-msgid "(saved — enter new key to replace)"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Paste your API key here"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "A key is saved. Leave blank to keep it."
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Test connection"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Realistic"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Illustration"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Minimal"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Save Settings"
-msgstr ""
-
-#: includes/class-settings.php
-#, php-format
-msgid "If this plugin saves you time: %s"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Buy me a coffee ☕"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Insufficient permissions."
-msgstr ""
-
-#: includes/class-settings.php
-msgid "No API key saved yet. Save your key first."
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Connection successful!"
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Invalid API key."
-msgstr ""
-
-#: includes/class-settings.php
-#, php-format
-msgid "Unexpected response (HTTP %d)."
-msgstr ""
-
-#: includes/class-settings.php
-msgid "Testing…"
-msgstr ""
-
-#: includes/class-ideogram-provider.php
+#: includes/class-ideogram-provider.php:58
+#: includes/class-openai-provider.php:61
 msgid "No API key configured."
 msgstr ""
 
-#: includes/class-ideogram-provider.php
+#: includes/class-ideogram-provider.php:91
+#: includes/class-openai-provider.php:91
+#: includes/class-settings.php:337
+#: includes/class-settings.php:376
+msgid "The image service could not be reached. Please try again later."
+msgstr ""
+
+#: includes/class-ideogram-provider.php:110
 msgid "No image URL in provider response."
 msgstr ""
 
-#: includes/class-ideogram-provider.php
+#: includes/class-ideogram-provider.php:146
 msgid "Invalid API key. Please check your settings."
 msgstr ""
 
-#: includes/class-ideogram-provider.php
+#: includes/class-ideogram-provider.php:148
 msgid "Rate limit reached. Please try again in a moment."
 msgstr ""
 
-#: includes/class-ideogram-provider.php
-#, php-format
-msgid "Request rejected: %s"
-msgstr ""
-
-#: includes/class-ideogram-provider.php
+#: includes/class-ideogram-provider.php:150
+#: includes/class-openai-provider.php:156
 msgid "Content policy violation or bad request."
 msgstr ""
 
-#: includes/class-ideogram-provider.php
+#: includes/class-ideogram-provider.php:153
 msgid "Ideogram server error. Please try again later."
 msgstr ""
 
-#: includes/class-ideogram-provider.php
+#. translators: %d: HTTP status code
+#: includes/class-ideogram-provider.php:156
+#: includes/class-openai-provider.php:162
 #, php-format
 msgid "Unexpected error (HTTP %d)."
 msgstr ""
 
-#: includes/class-rest-controller.php
+#: includes/class-openai-provider.php:110
+msgid "No image data in provider response."
+msgstr ""
+
+#: includes/class-openai-provider.php:149
+msgid "Invalid OpenAI API key. Please check your settings."
+msgstr ""
+
+#: includes/class-openai-provider.php:152
+#: includes/class-settings.php:351
+msgid "This API key cannot access the selected OpenAI model. Check model availability and permissions."
+msgstr ""
+
+#: includes/class-openai-provider.php:154
+msgid "OpenAI rate limit or quota reached. Please try again later."
+msgstr ""
+
+#: includes/class-openai-provider.php:159
+msgid "OpenAI server error. Please try again later."
+msgstr ""
+
+#: includes/class-rest-controller.php:68
 msgid "You must be logged in."
 msgstr ""
 
-#: includes/class-rest-controller.php
+#: includes/class-rest-controller.php:71
 msgid "You do not have permission to generate images."
 msgstr ""
 
-#: includes/class-rest-controller.php
+#: includes/class-rest-controller.php:88
 msgid "You cannot edit this post."
 msgstr ""
 
-#: includes/class-rest-controller.php
+#: includes/class-rest-controller.php:93
 msgid "Post not found."
 msgstr ""
 
-#: includes/class-rest-controller.php
+#: includes/class-rest-controller.php:104
 msgid "Could not build a prompt — please add a title or use a custom prompt."
 msgstr ""
 
-#: includes/class-rest-controller.php
-msgid "No API key configured. Go to Settings → Featured Image AI."
+#: includes/class-rest-controller.php:114
+msgid "No API key configured. Go to Settings → jharm AI Featured Image."
 msgstr ""
 
-#: src/sidebar.js
-msgid "Style"
+#: includes/class-rest-controller.php:219
+msgid "Image URL must use HTTPS."
 msgstr ""
 
-#: src/sidebar.js
-msgid "▲ Hide custom prompt"
+#: includes/class-rest-controller.php:230
+msgid "Image URL is from an unexpected host."
 msgstr ""
 
-#: src/sidebar.js
-msgid "▼ Custom prompt (optional)"
+#: includes/class-rest-controller.php:282
+msgid "Failed to decode image data from provider."
 msgstr ""
 
-#: src/sidebar.js
-msgid "Custom prompt"
+#: includes/class-rest-controller.php:295
+msgid "Failed to write image to temporary file."
 msgstr ""
 
-#: src/sidebar.js
-msgid "Leave empty to auto-generate from title & content."
+#: includes/class-settings.php:94
+msgid "AI Provider"
 msgstr ""
 
-#: src/sidebar.js
+#: includes/class-settings.php:102
+msgid "OpenAI API Key"
+msgstr ""
+
+#: includes/class-settings.php:110
+msgid "Ideogram API Key"
+msgstr ""
+
+#: includes/class-settings.php:118
+msgid "Default Size"
+msgstr ""
+
+#: includes/class-settings.php:190
+msgid "OpenAI (GPT-Image-2.6 Sunburst)"
+msgstr ""
+
+#: includes/class-settings.php:191
+msgid "Ideogram"
+msgstr ""
+
+#: includes/class-settings.php:201
+msgid "When you generate an image, the selected provider receives your custom prompt or, if it is empty, the saved title and first paragraph block (up to 200 characters in total). This also applies to drafts. WordPress saves the prompt with the image in the Media Library."
+msgstr ""
+
+#: includes/class-settings.php:233
+msgid "(saved — enter new key to replace)"
+msgstr ""
+
+#: includes/class-settings.php:238
+msgid "Key saved"
+msgstr ""
+
+#: includes/class-settings.php:251
+msgid "Landscape (OpenAI 1536 × 1024, Ideogram 16:9)"
+msgstr ""
+
+#: includes/class-settings.php:278
+msgid "Save Settings"
+msgstr ""
+
+#: includes/class-settings.php:282
+#: includes/class-settings.php:285
+msgid "Test Connection"
+msgstr ""
+
+#: includes/class-settings.php:283
+msgid "This test uses the saved API key to contact the active provider. It sends no post content and generates no image."
+msgstr ""
+
+#: includes/class-settings.php:299
+msgid "Insufficient permissions."
+msgstr ""
+
+#: includes/class-settings.php:308
+msgid "No API key saved for the selected provider. Save your key first."
+msgstr ""
+
+#: includes/class-settings.php:345
+msgid "OpenAI did not confirm the configured model."
+msgstr ""
+
+#: includes/class-settings.php:347
+msgid "OpenAI confirmed access to the configured model. No image was generated."
+msgstr ""
+
+#: includes/class-settings.php:349
+msgid "Invalid OpenAI API key."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/class-settings.php:354
+#: includes/class-settings.php:387
+#, php-format
+msgid "Unexpected response (HTTP %d)."
+msgstr ""
+
+#: includes/class-settings.php:382
+msgid "Ideogram connection successful!"
+msgstr ""
+
+#: includes/class-settings.php:384
+msgid "Invalid Ideogram API key."
+msgstr ""
+
+#: includes/class-settings.php:403
+msgid "Buy me a coffee ☕"
+msgstr ""
+
+#: includes/class-settings.php:433
+msgid "Testing…"
+msgstr ""
+
+#: includes/class-settings.php:434
+msgid "Connection test failed. Please try again."
+msgstr ""
+
+#: assets/js/sidebar.js:49
 msgid "Generation failed. Please try again."
 msgstr ""
 
-#: src/sidebar.js
-msgid "Generate Featured Image"
+#: assets/js/sidebar.js:59
+msgid "AI Featured Image"
 msgstr ""
 
-#: src/sidebar.js
+#: assets/js/sidebar.js:71
+msgid "▲ Hide custom prompt"
+msgstr ""
+
+#: assets/js/sidebar.js:72
+msgid "▼ Custom prompt (optional)"
+msgstr ""
+
+#: assets/js/sidebar.js:75
+msgid "Custom prompt"
+msgstr ""
+
+#: assets/js/sidebar.js:80
+msgid "Leave empty to use the saved title and first paragraph block."
+msgstr ""
+
+#. translators: %s: Name of the selected image provider.
+#: assets/js/sidebar.js:87
+#, js-format
+msgid "When you generate an image, %s receives your custom prompt. If it is empty, the saved title and first paragraph block are sent instead (up to 200 characters total), even for drafts."
+msgstr ""
+
+#: assets/js/sidebar.js:88
+msgid "the selected provider (OpenAI or Ideogram)"
+msgstr ""
+
+#: assets/js/sidebar.js:104
 msgid "Regenerate"
 msgstr ""
 
-#: src/sidebar.js
-msgid "AI Featured Image"
+#: assets/js/sidebar.js:105
+msgid "Generate Featured Image"
 msgstr ""
